@@ -121,12 +121,17 @@ StaticHandler.prototype.unmodifiedRequest = function(context, executionPath, cal
         callback(null, false);
     }
 };
-
+/**
+ * 
+ * @param {import('../context').HttpContext} context 
+ * @param {Function} callback 
+ * @returns 
+ */
 StaticHandler.prototype.preflightRequest = function(context, callback) {
     try {
 
         if (context && (context.request.currentHandler instanceof StaticHandler)) {
-            var headerNames = context.response["_headerNames"] || { };
+            var headerNames = context.response.getHeaders() || {};
             if (typeof headerNames["access-control-allow-origin"] === 'undefined') {
                 if (context.request.headers.origin) {
                     context.response.setHeader("Access-Control-Allow-Origin", context.request.headers.origin);

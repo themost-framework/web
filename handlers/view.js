@@ -344,7 +344,7 @@ ViewHandler.prototype.preflightRequest = function (context, callback) {
                     allowMethods = route.allow || route.allowMethods;
             }
             //ensure header names
-            var headerNames = context.response["_headerNames"] || { };
+            var headerNames = context.response.getHeaders() || { };
             //1. Access-Control-Allow-Origin
             if (typeof headerNames["access-control-allow-origin"] === 'undefined') {
                 //if request contains origin header
