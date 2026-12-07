@@ -15,6 +15,26 @@ var {HttpContext} = require('./context');
 var {HttpConfiguration} = require('./config');
 var {HttpApplicationService, HttpHandler, HttpViewEngine} = require('./types');
 
+var {
+    DecoratorError,
+    httpGet,
+    httpAny,
+    httpPost,
+    httpPut,
+    httpPatch,
+    httpDelete,
+    httpOptions,
+    httpHead,
+    httpAction,
+    httpRoute,
+    httpController,
+    httpParamAlias,
+    httpParam,
+    httpAuthorize,
+    defineDecorator,
+    httpActionConsumer
+} = require('./decorators');
+
 var HttpBaseController = require('./controllers/base');
 var HttpDataController = require('./controllers/data');
 var HttpDataModelController = require('./controllers/model');
@@ -55,6 +75,23 @@ var {ODataJsonResult, ODataModelBuilderConfiguration} = require('./odata');
 var {ServicesConfiguration} = require('./services-configuration');
 
 module.exports = {
+    DecoratorError,
+    httpGet,
+    httpAny,
+    httpPost,
+    httpPut,
+    httpPatch,
+    httpDelete,
+    httpOptions,
+    httpHead,
+    httpAction,
+    httpRoute,
+    httpController,
+    httpParamAlias,
+    httpParam,
+    httpAuthorize,
+    defineDecorator,
+    httpActionConsumer,
     HttpHandler,
     HttpApplicationService,
     HttpViewEngine,
