@@ -16,6 +16,26 @@ var Q = require('q');
 
 var optionsProperty = Symbol('options');
 
+function evpBytesToKey(password, keyLen, ivLen) {
+    const pass = Buffer.from(password, 'binary');
+    let out = Buffer.alloc(0), prev = Buffer.alloc(0);
+    while (out.length < keyLen + ivLen) {
+        prev = crypto.createHash('md5').update(Buffer.concat([prev, pass])).digest();
+        // noinspection JSCheckFunctionSignatures
+        out = Buffer.concat([out, prev]);
+    }
+    return { key: out.subarray(0, keyLen), iv: out.subarray(keyLen, keyLen + ivLen) };
+}
+
+function legacyCreateCipher(alg, password) {
+    const { key, iv } = evpBytesToKey(password, 32, 16);
+    return crypto.createCipheriv(alg, key, iv);
+}
+function legacyCreateDecipher(alg, password) {
+    const { key, iv } = evpBytesToKey(password, 32, 16);
+    return crypto.createDecipheriv(alg, key, iv);
+}
+
 /**
  * @class
  * @constructor
@@ -471,7 +491,7 @@ DefaultEncryptionStrategy.prototype.encrypt = function(data) {
     Args.check(!_.isNil(options.algorithm), 'Data encryption algorithm is missing. The operation cannot be completed');
     Args.check(!_.isNil(options.key), 'Data encryption key is missing. The operation cannot be completed');
     //encrypt
-    var cipher = crypto.createCipher(options.algorithm, options.key);
+    var cipher = legacyCreateCipher(options.algorithm, options.key);
     return cipher.update(data, 'utf8', 'hex') + cipher.final('hex');
 };
 
@@ -491,7 +511,7 @@ DefaultEncryptionStrategy.prototype.decrypt = function(data) {
     Args.check(!_.isNil(options.algorithm), 'Data encryption algorithm is missing. The operation cannot be completed');
     Args.check(!_.isNil(options.key), 'Data encryption key is missing. The operation cannot be completed');
     //decrypt
-    var decipher = crypto.createDecipher(options.algorithm, options.key);
+    var decipher = legacyCreateDecipher(options.algorithm, options.key);
     return decipher.update(data, 'hex', 'utf8') + decipher.final('utf8');
 };
 
